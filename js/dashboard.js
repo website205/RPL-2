@@ -638,7 +638,7 @@ const piketData = {
     senin: ['Queen', 'Shiren', 'M.Faris', 'Fariz Fattah', 'Mulya'],
     selasa: ['Zira', 'Rasya', 'Fahri', 'Arkan', 'Jefri'],
     rabu: ['Filza', 'Harun', 'Syafiq', 'Ray'],
-    kamis: ['Stevina', 'Bima', 'Azei', 'Chandra'],
+    kamis: ['Stevina', 'Bima', 'Azel', 'Chandra'],
     jumat: ['Dinda', 'Syam', 'Dzaky', 'Aditya'],
     sabtu: ['Ulfah', 'Romi', 'Febry', 'Eky']
 };
@@ -1139,4 +1139,5 @@ window.onload = () => {
     
     console.log('Events dimuat:', eventData.length);
     console.log('PR dimuat:', prData.length);
+
 };

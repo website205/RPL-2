@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>X RPL 2 ✨</title>
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <!-- Birthday Popup -->
+    <div class="birthday-popup" id="birthdayPopup">
+        <div class="birthday-card">
+            <div class="birthday-close" onclick="closeBirthdayPopup()">
+                <i class="fas fa-times"></i>
+            </div>
+            
+            <div class="birthday-photo" id="birthdayPhoto">
+                <i class="fas fa-user"></i>
+            </div>
+            
+            <div class="birthday-title">🎉 SELAMAT ULANG TAHUN 🎉</div>
+            <div class="birthday-name" id="birthdayName">Adit</div>
+            <div class="birthday-message">Semoga panjang umur, sehat selalu, dan apa yang belum kecapai bisa dicapai</div>
+            <div class="birthday-date" id="birthdayDate">26 July 2026</div>
+            <button class="birthday-btn" onclick="closeBirthdayPopup()">
+                <i class="fas fa-gift"></i>
+                Terima Kasih
+            </button>
+        </div>
+    </div>
+
+    <!-- Welcome Overlay -->
+    <div class="welcome-overlay" id="welcomeOverlay">
+        <div class="welcome-card">
+            <div class="welcome-icon">
+                <i class="fas fa-laptop-code"></i>
+            </div>
+            <h1>Selamat Datang di</h1>
+            <p>Kelas <span class="highlight">X RPL 2</span></p>
+            <button class="btn-oke" onclick="closeWelcome()">
+                <i class="fas fa-check"></i>
+                Mulai
+            </button>
+        </div>
+    </div>
+
+    <!-- Lightbox untuk Struktur -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <div class="lightbox-position" id="lightboxPosition">
+                <div class="role-photo" id="lightboxRolePhoto">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="role-title" id="lightboxRoleTitle"></div>
+                <div class="role-name" id="lightboxName"></div>
+            </div>
+            
+            <div class="lightbox-close" onclick="closeLightbox()">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox untuk Anggota -->
+    <div class="lightbox-anggota" id="lightboxAnggota" onclick="closeLightboxAnggota()">
+        <div class="lightbox-anggota-content" onclick="event.stopPropagation()">
+            <div class="lightbox-anggota-card" id="lightboxAnggotaCard">
+                <div class="anggota-foto" id="lightboxAnggotaFoto">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="anggota-nama" id="lightboxAnggotaNama"></div>
+                <div class="anggota-badge" id="lightboxAnggotaBadge"></div>
+            </div>
+            
+            <div class="lightbox-close" onclick="closeLightboxAnggota()">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox untuk Event Kalender -->
+    <div class="lightbox-event" id="lightboxEvent" onclick="closeLightboxEvent()">
+        <div class="lightbox-event-content" onclick="event.stopPropagation()">
+            <div class="lightbox-event-card" id="lightboxEventCard">
+                <div class="lightbox-event-close" onclick="closeLightboxEvent()">
+                    <i class="fas fa-times"></i>
+                </div>
+                <div class="lightbox-event-date" id="lightboxEventDate"></div>
+                <div class="lightbox-event-list" id="lightboxEventList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox untuk Tambah Event -->
+    <div class="lightbox-add-event" id="lightboxAddEvent" onclick="closeLightboxAddEvent()">
+        <div class="lightbox-add-event-content" onclick="event.stopPropagation()">
+            <div class="lightbox-add-event-card">
+                <div class="lightbox-add-event-close" onclick="closeLightboxAddEvent()">
+                    <i class="fas fa-times"></i>
+                </div>
+                <div class="lightbox-add-event-title">
+                    <i class="fas fa-plus-circle"></i>
+                    Tambah Event Baru
+                </div>
+                <div class="lightbox-add-event-date" id="addEventDate"></div>
+                
+                <div class="event-type-selector">
+                    <div class="event-type-btn birthday active" id="btnBirthday" onclick="selectEventType('birthday')">
+                        <i class="fas fa-cake-candles"></i> Ulang Tahun
+                    </div>
+                    <div class="event-type-btn info" id="btnInfo" onclick="selectEventType('info')">
+                        <i class="fas fa-info-circle"></i> Informasi
+                    </div>
+                </div>
+                
+                <div class="lightbox-add-event-form">
+                    <div class="form-group">
+                        <label>Nama Event</label>
+                        <input type="text" id="addEventTitle" placeholder="Contoh: Ulang Tahun Adit" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Deskripsi</label>
+                        <input type="text" id="addEventDesc" placeholder="Deskripsi event" class="form-control" required>
+                    </div>
+                    
+                    <div class="photo-select-section show" id="photoSelectSection">
+                        <div class="photo-select-title">
+                            <i class="fas fa-images"></i> Pilih Foto
+                        </div>
+                        
+                        <div class="photo-grid" id="photoGrid"></div>
+                        
+                        <div class="selected-photo-preview" id="selectedPhotoPreview" style="display: none;">
+                            <div class="selected-photo-img" id="selectedPhotoImg">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="selected-photo-name" id="selectedPhotoName">Tidak ada foto dipilih</div>
+                            <button class="btn-clear-photo" onclick="clearSelectedPhoto()" title="Hapus pilihan">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lightbox-add-event-actions">
+                    <button class="btn-save-event" onclick="saveEventFromLightbox()">
+                        <i class="fas fa-save"></i> Simpan
+                    </button>
+                    <button class="btn-cancel-event" onclick="closeLightboxAddEvent()">
+                        <i class="fas fa-times"></i> Batal
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox untuk Tambah PR -->
+    <div class="lightbox-tambah-pr" id="lightboxTambahPR" onclick="closeLightboxTambahPR()">
+        <div class="lightbox-tambah-pr-content" onclick="event.stopPropagation()">
+            <div class="lightbox-tambah-pr-card">
+                <div class="lightbox-tambah-pr-close" onclick="closeLightboxTambahPR()">
+                    <i class="fas fa-times"></i>
+                </div>
+                <div class="lightbox-tambah-pr-title">
+                    <i class="fas fa-pencil-alt"></i> Tambah PR
+                </div>
+                
+                <div class="lightbox-tambah-pr-form">
+                    <div class="form-group">
+                        <label>Hari</label>
+                        <select id="prHari">
+                            <option value="senin">Senin</option>
+                            <option value="selasa">Selasa</option>
+                            <option value="rabu">Rabu</option>
+                            <option value="kamis">Kamis</option>
+                            <option value="jumat">Jumat</option>
+                            <option value="sabtu">Sabtu</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Mata Pelajaran</label>
+                        <select id="prMapel">
+                            <option value="Matematika">Matematika</option>
+                            <option value="B. Indonesia">B. Indonesia</option>
+                            <option value="B. Inggris">B. Inggris</option>
+                            <option value="Agama">Agama</option>
+                            <option value="PKN">PKN</option>
+                            <option value="Informatika">Informatika</option>
+                            <option value="IT Software">IT Software</option>
+                            <option value="IT Website">IT Website</option>
+                            <option value="Algoritma">Algoritma</option>
+                            <option value="PJOK">PJOK</option>
+                            <option value="Seni Budaya">Seni Budaya</option>
+                            <option value="Pipads">Pipads</option>
+                            <option value="Sejarah">Sejarah</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Deskripsi PR</label>
+                        <input type="text" id="prDeskripsi" placeholder="Contoh: Latihan Soal Halaman 50" required>
+                    </div>
+                </div>
+
+                <div class="lightbox-tambah-pr-actions">
+                    <button class="btn-simpan-pr" onclick="simpanPR()">
+                        <i class="fas fa-save"></i> Simpan
+                    </button>
+                    <button class="btn-batal-pr" onclick="closeLightboxTambahPR()">
+                        <i class="fas fa-times"></i> Batal
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <div>
+                    <h1>X RPL 2</h1>
+                    <p>Rekayasa Perangkat Lunak</p>
+                </div>
+            </div>
+            <div class="date-badge" id="currentDate">
+                <i class="far fa-calendar-alt"></i>
+                <span>Senin, 17 Feb 2025</span>
+            </div>
+        </div>
+
+        <!-- Greeting -->
+        <div class="greeting">
+            <div>
+                <h2 id="greeting">✨ Selamat Pagi, X RPL 2!</h2>
+                <p>KELAS X RPL 2 Tahun Ajaran 2025/2026</p>
+            </div>
+            <i class="fas fa-smile"></i>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat-card" onclick="showSection('anggota', document.querySelector('.nav-item:nth-child(4)'))">
+                <div class="stat-icon siswa"><i class="fas fa-users"></i></div>
+                <div class="stat-info">
+                    <h3>26</h3>
+                    <p>Siswa</p>
+                </div>
+            </div>
+            <div class="stat-card" onclick="showSection('mapel', document.querySelector('.nav-item:nth-child(8)'))">
+                <div class="stat-icon mapel"><i class="fas fa-book"></i></div>
+                <div class="stat-info">
+                    <h3>14</h3>
+                    <p>Mapel</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav">
+            <div class="nav-item active" onclick="showSection('dashboard', this)">
+                <i class="fas fa-home"></i> Utama
+            </div>
+            <div class="nav-item" onclick="showSection('roster', this)">
+                <i class="fas fa-calendar-alt"></i> Roster
+            </div>
+            <div class="nav-item" onclick="showSection('struktur', this)">
+                <i class="fas fa-sitemap"></i> Struktur
+            </div>
+            <div class="nav-item" onclick="showSection('anggota', this)">
+                <i class="fas fa-users"></i> Anggota
+            </div>
+            <div class="nav-item" onclick="showSection('piket', this)">
+                <i class="fas fa-clipboard-list"></i> Piket
+            </div>
+            <div class="nav-item" onclick="showSection('pr', this)">
+                <i class="fas fa-book-open"></i> Kelola PR
+            </div>
+            <div class="nav-item" onclick="showSection('kalender', this)">
+                <i class="fas fa-calendar"></i> Kalender
+            </div>
+            <div class="nav-item" onclick="showSection('mapel', this)">
+                <i class="fas fa-book-open"></i> Mapel
+            </div>
+            <div class="nav-item" onclick="showSection('about', this)">
+                <i class="fas fa-info-circle"></i> About
+            </div>
+        </div>
+
+        <!-- Dashboard Section dengan PR di Paling Atas -->
+        <div id="dashboard" class="section active">
+            
+            <!-- PR Hari Ini -->
+            <div class="pr-dashboard-card">
+                <div class="pr-dashboard-header">
+                    <div class="pr-dashboard-title">
+                        <i class="fas fa-book-open"></i>
+                        <h3>PR Hari Ini <span style="color: var(--primary);" id="prDayName">(Senin)</span></h3>
+                    </div>
+                    <div class="pr-dashboard-badge" id="prCountBadge">0</div>
+                </div>
+                
+                <!-- Summary Box -->
+                <div class="pr-summary-box">
+                    <div class="pr-summary-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="pr-summary-text">
+                        <div class="pr-summary-label">Total PR</div>
+                        <div class="pr-summary-value" id="prTotalCount">0</div>
+                    </div>
+                    <button class="pr-quick-action" onclick="showSection('pr', document.querySelector('.nav-item:nth-child(6)'))" title="Kelola PR">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                
+                <!-- Daftar PR Hari Ini -->
+                <div id="todayPR" class="pr-container" style="max-height: 250px; overflow-y: auto;"></div>
+                
+                <!-- Pesan jika tidak ada PR -->
+                <div id="noPRMessage" class="pr-empty-state" style="display: none;">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Tidak ada PR untuk hari ini</p>
+                </div>
+            </div>
+
+            <!-- Grid 2 Kolom untuk Struktur dan Roster -->
+            <div class="grid-2">
+                <!-- Struktur Kelas (Mini) -->
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-sitemap"></i>
+                        <h3>Struktur Kelas</h3>
+                        <span class="badge">6 Jabatan</span>
+                    </div>
+                    <div id="strukturMini"></div>
+                </div>
+
+                <!-- Roster Hari Ini -->
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-calendar"></i>
+                        <h3>Roster Hari Ini</h3>
+                        <span class="badge" id="dayBadge">Senin</span>
+                    </div>
+                    <div id="todayRoster"></div>
+                </div>
+            </div>
+
+            <!-- Piket Hari Ini -->
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-clipboard"></i>
+                    <h3>Piket Hari Ini</h3>
+                    <span class="badge" id="piketDayBadge">Senin</span>
+                </div>
+                <div id="todayPiket"></div>
+            </div>
+        </div>
+
+        <!-- Roster Section -->
+        <div id="roster" class="section">
+            <div class="day-nav">
+                <div class="day-btn active" onclick="showDay('senin', this)">
+                    <i class="fas fa-sun"></i> Senin
+                </div>
+                <div class="day-btn" onclick="showDay('selasa', this)">
+                    <i class="fas fa-cloud"></i> Selasa
+                </div>
+                <div class="day-btn" onclick="showDay('rabu', this)">
+                    <i class="fas fa-cloud-sun"></i> Rabu
+                </div>
+                <div class="day-btn" onclick="showDay('kamis', this)">
+                    <i class="fas fa-cloud"></i> Kamis
+                </div>
+                <div class="day-btn" onclick="showDay('jumat', this)">
+                    <i class="fas fa-moon"></i> Jumat
+                </div>
+                <div class="day-btn sabtu" onclick="showDay('sabtu', this)">
+                    <i class="fas fa-star"></i> Sabtu
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-table"></i>
+                    <h3 id="dayTitle">📅 Roster Senin</h3>
+                    <span class="badge" id="totalSesi">6 Sesi</span>
+                </div>
+                <div id="rosterContainer" class="roster-table"></div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <div class="info-content">
+                        <h4>Total Sesi</h4>
+                        <p id="totalSesiInfo">6 Sesi Pelajaran</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Struktur Section -->
+        <div id="struktur" class="section">
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-sitemap"></i>
+                    <h3>Struktur Kelas</h3>
+                    <span class="badge">2025/2026</span>
+                </div>
+                <div id="strukturHierarki" class="struktur-hierarchy"></div>
+            </div>
+        </div>
+
+        <!-- Anggota Section -->
+        <div id="anggota" class="section">
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-users"></i>
+                    <h3>Anggota Kelas</h3>
+                    <span class="badge">26 Siswa</span>
+                </div>
+                <div class="anggota-grid" id="anggotaList"></div>
+            </div>
+        </div>
+
+        <!-- Piket Section -->
+        <div id="piket" class="section">
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h3>Jadwal Piket Semester 2</h3>
+                    <span class="badge">6 Hari</span>
+                </div>
+                <div class="piket-container" id="fullPiket"></div>
+            </div>
+        </div>
+
+        <!-- Kelola PR Section -->
+        <div id="pr" class="section">
+            <div class="pr-management">
+                <div class="pr-management-header">
+                    <div class="pr-management-title">
+                        <i class="fas fa-book-open"></i>
+                        <h3>📋 Tugas PR per Hari</h3>
+                    </div>
+                    <button class="btn-tambah-pr" onclick="openLightboxTambahPR()">
+                        <i class="fas fa-plus"></i> Tambah PR
+                    </button>
+                </div>
+
+                <!-- Hari-hari dalam seminggu -->
+                <div class="pr-days">
+                    <div class="pr-day-card" onclick="showPRDay('senin', this)">
+                        <div class="pr-day-name">Senin</div>
+                        <div class="pr-day-count" id="count-senin">0</div>
+                    </div>
+                    <div class="pr-day-card" onclick="showPRDay('selasa', this)">
+                        <div class="pr-day-name">Selasa</div>
+                        <div class="pr-day-count" id="count-selasa">0</div>
+                    </div>
+                    <div class="pr-day-card" onclick="showPRDay('rabu', this)">
+                        <div class="pr-day-name">Rabu</div>
+                        <div class="pr-day-count" id="count-rabu">0</div>
+                    </div>
+                    <div class="pr-day-card" onclick="showPRDay('kamis', this)">
+                        <div class="pr-day-name">Kamis</div>
+                        <div class="pr-day-count" id="count-kamis">0</div>
+                    </div>
+                    <div class="pr-day-card" onclick="showPRDay('jumat', this)">
+                        <div class="pr-day-name">Jumat</div>
+                        <div class="pr-day-count" id="count-jumat">0</div>
+                    </div>
+                    <div class="pr-day-card" onclick="showPRDay('sabtu', this)">
+                        <div class="pr-day-name">Sabtu</div>
+                        <div class="pr-day-count" id="count-sabtu">0</div>
+                    </div>
+                </div>
+
+                <!-- Daftar PR per Hari -->
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-list"></i>
+                        <h3 id="prDayTitle">PR Hari Senin</h3>
+                        <span class="badge" id="prDayCount">0</span>
+                    </div>
+                    <div id="prDayList" class="pr-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kalender Section -->
+        <div id="kalender" class="section">
+            <div class="calendar-section">
+                <div class="calendar-header">
+                    <div class="calendar-title">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h2>Kalender Kelas</h2>
+                    </div>
+                    <div class="month-navigation">
+                        <button class="month-nav-btn" onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+                        <span class="current-month" id="currentMonthYear">Februari 2025</span>
+                        <button class="month-nav-btn" onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="calendar-grid">
+                    <div class="weekdays">
+                        <div>Sen</div>
+                        <div>Sel</div>
+                        <div>Rab</div>
+                        <div>Kam</div>
+                        <div>Jum</div>
+                        <div>Sab</div>
+                        <div>Min</div>
+                    </div>
+                    <div class="days-grid" id="calendarDays"></div>
+                </div>
+
+                <div class="recent-events">
+                    <div class="recent-events-title">
+                        <i class="fas fa-list"></i>
+                        Daftar Event <span id="currentMonthName">Februari 2025</span>
+                    </div>
+                    <div class="recent-events-list" id="recentEventsList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mapel Section -->
+        <div id="mapel" class="section">
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-book-open"></i>
+                    <h3>Mata Pelajaran</h3>
+                    <span class="badge">14 Mapel</span>
+                </div>
+                <div class="mapel-grid" id="mapelList"></div>
+            </div>
+        </div>
+
+        <!-- About Section -->
+        <div id="about" class="section">
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-info-circle"></i>
+                    <h3>Tentang Kelas</h3>
+                    <span class="badge">Info</span>
+                </div>
+                <div style="text-align: center; padding: 20px;">
+                    <i class="fas fa-laptop-code" style="font-size: 50px; color: var(--primary); margin-bottom: 15px;"></i>
+                    <h2 style="font-size: 22px; font-weight: 700; color: var(--dark); margin-bottom: 8px;">X RPL 2</h2>
+                    <p style="color: var(--gray); margin-bottom: 15px;">SMK Tritech Informatika Medan • 2025/2026</p>
+                    
+                    <div style="display: flex; justify-content: center; gap: 25px; margin: 20px 0;">
+                        <div>
+                            <div style="font-size: 24px; font-weight: 700; color: var(--primary);">26</div>
+                            <div style="font-size: 11px; color: var(--gray);">Siswa</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 24px; font-weight: 700; color: var(--primary);">14</div>
+                            <div style="font-size: 11px; color: var(--gray);">Mapel</div>
+                        </div>
+                    </div>
+
+                    <div style="background: var(--gray-soft); padding: 15px; border-radius: 16px;">
+                        <p style="font-weight: 600; color: var(--primary); margin-bottom: 8px;">⏰ Jam Pelajaran</p>
+                        <p style="font-size: 12px; color: var(--gray);">Senin - Kamis: 07:15 - 14:40</p>
+                        <p style="font-size: 12px; color: var(--gray);">Jumat: 07:15 - 12:15</p>
+                        <p style="font-size: 12px; color: var(--gray);">Sabtu: 07:15 - 12:40</p>
+                    </div>
+
+                    <div style="margin-top: 20px; font-style: italic; color: var(--gray); font-size: 13px;">
+                        "Menjadi generasi coding yang kreatif dan inovatif"
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2025 X RPL 2 • SMK Tritech Informatika Medan</p>
+        </div>
+    </div>
+
+    <!-- External JavaScript -->
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
